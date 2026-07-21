@@ -4,9 +4,11 @@ import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FiPlus, FiMinus } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
+import { useRouter } from "next/navigation";
 import { menu, restaurant } from "@/lib/data";
 
 export default function Menu() {
+  const router = useRouter();
   const categories = useMemo(() => ["All", ...menu.map((m) => m.category)], []);
   const [active, setActive] = useState("All");
   const [cart, setCart] = useState({});
@@ -25,6 +27,11 @@ export default function Menu() {
   };
 
   const totalItems = Object.values(cart).reduce((a, b) => a + b, 0);
+
+  const goToOrder = () => {
+    localStorage.setItem("bolan_cart", JSON.stringify(cart));
+    router.push("/order");
+  };
 
   const buildWhatsAppLink = () => {
     const lines = Object.entries(cart).map(([name, qty]) => `• ${name} x${qty}`);
@@ -133,6 +140,7 @@ export default function Menu() {
                               )}
                             </div>
                             <p className="text-smoke text-xs sm:text-sm mt-1 line-clamp-2">{item.desc}</p>
+                            <p className="text-ember-bright font-semibold text-sm mt-1.5">Rs. {item.price.toLocaleString()}</p>
                           </div>
 
                           <div className="flex items-center gap-1.5 shrink-0">
@@ -179,20 +187,18 @@ export default function Menu() {
             transition={{ duration: 0.35, ease: "easeOut" }}
             className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] sm:w-auto"
           >
-            <a
-              href={buildWhatsAppLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center justify-between gap-4 bg-[#25D366] text-coal font-bold rounded-full pl-5 pr-2 py-2 shadow-[0_10px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(37,211,102,0.2)] sm:min-w-[360px]"
+            <button
+              onClick={goToOrder}
+              className="flex items-center justify-between gap-4 bg-[#25D366] text-coal font-bold rounded-full pl-5 pr-2 py-2 shadow-[0_10px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(37,211,102,0.2)] sm:min-w-[360px] cursor-pointer"
             >
               <span className="flex items-center gap-2 text-sm sm:text-base">
                 <FaWhatsapp size={20} />
                 {totalItems} item{totalItems > 1 ? "s" : ""} selected
               </span>
               <span className="bg-coal text-bone text-xs sm:text-sm px-4 py-2 rounded-full">
-                Send Order
+                Order Now →
               </span>
-            </a>
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { FiPhoneCall, FiMapPin } from "react-icons/fi";
-import { FaWhatsapp, FaStar } from "react-icons/fa";
+import { FaStar } from "react-icons/fa";
 import { restaurant } from "@/lib/data";
 import OpenBadge from "./OpenBadge";
 
@@ -96,14 +96,10 @@ export default function Hero() {
           className="mt-9 flex flex-wrap items-center gap-4"
         >
           <a
-            href={`https://wa.me/${restaurant.whatsapp}?text=${encodeURIComponent(
-              "Assalam-o-Alaikum, mujhe order karna hai Bolan Sajji House se."
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#25D366] hover:brightness-110 transition text-coal font-bold px-6 py-3.5 rounded-sm text-sm sm:text-base tracking-wide shadow-[0_4px_20px_rgba(37,211,102,0.3)]"
+            href="/order"
+            className="inline-flex items-center gap-2 bg-ember hover:bg-ember-bright transition text-bone font-bold px-6 py-3.5 rounded-sm text-sm sm:text-base tracking-wide shadow-[0_4px_20px_rgba(200,31,31,0.3)]"
           >
-            <FaWhatsapp size={20} /> Order on WhatsApp
+            Order Now
           </a>
           <a
             href={`tel:${restaurant.phoneTel}`}
