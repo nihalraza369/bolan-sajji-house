@@ -192,7 +192,7 @@ export default function Menu() {
               className="flex items-center justify-between gap-4 bg-[#25D366] text-coal font-bold rounded-full pl-5 pr-2 py-2 shadow-[0_10px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(37,211,102,0.2)] sm:min-w-[360px] cursor-pointer"
             >
               <span className="flex items-center gap-2 text-sm sm:text-base">
-                <FaWhatsapp size={20} />
+            
                 {totalItems} item{totalItems > 1 ? "s" : ""} selected
               </span>
               <span className="bg-coal text-bone text-xs sm:text-sm px-4 py-2 rounded-full">
